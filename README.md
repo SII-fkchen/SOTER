@@ -12,11 +12,11 @@
 
 ## Overview
 SOTER is a domain-specialized generative time-series foundation model engineered specifically for wearable human physiological signals. To address the intrinsic physical complexities of wearable biosignals—such as coupled multichannel dynamics, heterogeneous spectral scales, and irregular continuous-time sampling—SOTER unifies three domain-grounded architectural components into a single pre-training framework:
-- **Spatial Feature-Aware Backbone:** Employs channel-independent temporal modeling in shallow layers while restoring cross-channel interactions at the topmost attention layer to capture inter-signal physiological dependencies without premature leakage.
+- **Spatial Feature-Aware Backbone:** Uses a 12-layer backbone comprising five CI blocks, one CD block, and six subsequent CI blocks to combine channel-independent temporal encoding, cross-channel interaction, and further temporal refinement.
 - **PSD-Guided Mixture-of-Experts:** Incorporates an inspectable, deterministic routing mechanism that computes a strictly causal prefix discrete Fourier transform (DFT) to map latent states directly to fixed frequency bands, eliminating learned gating collapse and auxiliary balancing losses.
 - **Neural CDE/ODE Continuous-Time Decoder:** Advances latent representations to arbitrary query timestamps through numerical integration, seamlessly unifying observation-guided causal imputation and autonomous future forecasting.
 
-Pre-trained on 226 billion time points across diverse clinical and ambulatory waveforms, SOTER achieves good performance across out-of-distribution zero-shot forecasting, frozen linear-probe classification, and continuous-time imputation—all while activating only 20.29M parameters per inference step.
+Pre-trained on 226 billion time points across diverse clinical and ambulatory waveforms, SOTER achieves good performance across out-of-distribution zero-shot forecasting, frozen linear-probe classification, and continuous-time imputation. The model has 113.4M total parameters and activates 49.69M parameters per inference step.
 
 <p align="center">
    <img src="overview_framework.png" alt="Overview of SOTER." width="100%">
